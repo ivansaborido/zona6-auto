@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marcador Retro 80</title>
+<style>
+:root{--n:#f4e7c6;--nd:#3b3528;--face:#14120e;--needle:#ff5a1c;--hot:#e5281b;--vin:#5e3a24;--vin2:#472a19;--key:#26221d;--ink:#f0e3c6;--aux:#ffb648}
+[data-c=verde]{--n:#8dfba6;--nd:#173a20;--face:#050d07;--vin:#2c1c12;--vin2:#1f130c}
+[data-c=ambar]{--n:#ffb34a;--nd:#40280a;--face:#0f0802;--vin:#2c1c12;--vin2:#1f130c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--vin);color:var(--ink);font:500 16px/1.45 "Roboto Condensed","sans-serif-condensed","Arial Narrow",Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));gap:10px;overflow:hidden}
+#glass{flex:1;min-height:0;border-radius:16px;background:radial-gradient(#0003 1px,#0000 1.4px) 0 0/5px 5px,var(--vin);outline:2px dashed #c99b6a;outline-offset:-7px;box-shadow:inset 0 0 0 2px #0005,inset 0 0 50px #0007;display:flex;transition:background-color .4s}
+svg{width:100%;height:100%;display:block}
+svg text{fill:var(--n);font-family:inherit;font-weight:600}
+.n{fill:var(--n)}.ln{stroke:var(--n)}.face{fill:var(--face)}
+.mv{transition:transform .22s linear}
+.lamp rect{fill:#2a1712;stroke:#0008;stroke-width:2}.lamp text{fill:#a08c74}
+.lamp.on rect{fill:var(--l);filter:drop-shadow(0 0 7px var(--l))}.lamp.on text{fill:#180c04}
+.reel{animation:g 2.6s linear infinite paused;transform-box:fill-box;transform-origin:center}.go .reel{animation-play-state:running}
+@keyframes g{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.reel{animation:none}}
+body.auto #keys,body.auto #msg{display:none}
+#msg{min-height:22px;text-align:center;font-size:15px}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button{font:inherit;color:var(--ink);background:var(--key);border:0;border-radius:2px 2px 7px 7px;min-height:48px;padding:6px 2px;box-shadow:inset 0 2px 0 #5b5247,0 4px 0 #0d0b09;cursor:pointer;line-height:1.15}
+button:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #5b5247,0 1px 0 #0d0b09}
+button:focus-visible{outline:3px solid var(--aux);outline-offset:2px}
+button small{display:block;color:var(--aux);font-size:14px}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#ece5d6;color:#26231e}
+#man{max-width:640px;margin:auto;padding:20px 18px 40px}
+#man h1{font-size:28px;line-height:1.1;margin:0 0 14px}#man h2{font-size:20px;margin:26px 0 8px}
+#shot{background:var(--vin);border-radius:12px}#shot svg{height:auto}
+#man ol{padding-left:24px;margin:14px 0}#man li{margin:7px 0}
+.row{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin:10px 0}
+.k{background:#4b4740;color:#ece5d6;border-radius:5px;padding:12px 4px;text-align:center;box-shadow:0 3px 0 #1d1b18}
+#man button{width:100%;margin-top:22px}
+@media(orientation:landscape) and (max-height:520px){body{gap:6px}#keys{grid-template-columns:repeat(6,1fr)}button{min-height:44px}button small{display:inline;margin-left:5px}#msg{position:absolute;left:0;right:0;bottom:66px;pointer-events:none}}
+</style></head><body>
+<div id="glass" role="img" aria-label="Cuadro de relojes"></div>
+<div id="msg" role="status"></div>
+<div id="keys">
+<button id="bM">Modo<small></small></button><button id="bO">Coche<small></small></button><button id="bC">Luz<small></small></button><button id="bL">Aviso<small></small></button><button id="bR">Viaje<small>a cero</small></button><button id="bH">Manual<small>ver</small></button></div>
+<dialog id="dlg" aria-labelledby="mt"><div id="man">
+<h1 id="mt">Cómo funciona el marcador</h1><div id="shot"></div>
+<ol><li>Velocidad en km/h. La franja roja empieza en el aviso que elijas.</li><li>Aguja fina: velocidad máxima del viaje.</li><li>Kilómetros del viaje. El rodillo claro son los cientos de metros.</li><li>Revoluciones, en miles. La zona roja es orientativa.</li><li>Hora del móvil.</li><li>Brújula. Gira cuando el coche se mueve.</li><li>Temperatura exterior, temperatura del aceite y consumo.</li><li>Agua del motor, en grados.</li><li>Gasolina que queda en el depósito.</li><li>Batería de 12 voltios.</li><li>Carga de la batería híbrida.</li><li>Tiempo del viaje y velocidad media, contando las paradas. En vertical van en la etiqueta del casete.</li><li>Testigos. «Motor» se enciende si el coche tiene encendido el aviso de avería. «Eléctrico», si te mueves con el motor de gasolina parado.</li><li>Los robots: el grande es el motor y el pequeño, la batería. La bola va hacia quien recibe la energía. Es una estimación a partir de la velocidad, las revoluciones y la carga.</li></ol>
+<h2>Botones</h2>
+<div class="row"><div class="k">Modo</div><div>Cambia entre la demo y el GPS. La primera vez el móvil pide permiso de ubicación.</div></div>
+<div class="row"><div class="k">Coche</div><div>Conecta con el lector OBD Bluetooth. El marcador solo lee datos, no cambia nada del coche.</div></div>
+<div class="row"><div class="k">Luz</div><div>Día, verde o ámbar. Las dos últimas oscurecen el salpicadero para la noche.</div></div>
+<div class="row"><div class="k">Aviso</div><div>Velocidad a partir de la que se enciende el testigo rojo: 30, 50, 90, 120 o apagado.</div></div>
+<div class="row"><div class="k">Viaje</div><div>Pone a cero kilómetros, tiempo, media y máxima.</div></div>
+<h2>Conectar el coche</h2>
+<svg viewBox="0 0 600 150" style="height:auto" aria-hidden="true"><g fill="#26231e"><path d="M20 30h150l-18 72H38z"/><rect x="222" y="34" width="130" height="66" rx="8"/><rect x="452" y="10" width="74" height="116" rx="10"/></g><g fill="#ece5d6"><path d="M36 42h118l-12 48H48z"/><rect x="461" y="24" width="56" height="86"/></g><g fill="#26231e"><circle cx="60" cy="56" r="4"/><circle cx="78" cy="56" r="4"/><circle cx="96" cy="56" r="4"/><circle cx="114" cy="56" r="4"/><circle cx="132" cy="56" r="4"/><circle cx="64" cy="76" r="4"/><circle cx="80" cy="76" r="4"/><circle cx="96" cy="76" r="4"/><circle cx="112" cy="76" r="4"/><circle cx="128" cy="76" r="4"/></g><path d="M176 66h40M360 66h84" stroke="#c8401a" stroke-width="5" stroke-dasharray="9 7"/><g style="font-size:22px" text-anchor="middle"><text x="95" y="134" style="fill:#26231e">Toma OBD</text><text x="287" y="134" style="fill:#26231e">Lector Bluetooth</text><text x="489" y="148" style="fill:#26231e">Móvil</text></g></svg>
+<ol><li>Con el coche parado, pincha el lector en la toma OBD.</li><li>Pon el contacto y activa el Bluetooth del móvil.</li><li>Pulsa Coche y elige el lector en la lista.</li></ol>
+<p>Tiene que ser un lector Bluetooth LE (BLE) compatible con ELM327. Si un dato sale con rayas, tu coche no lo da por esa vía. Quita el lector cuando aparques varios días.</p>
+<h2>En la pantalla del coche</h2>
+<p>La app Marcador Retro lo muestra en Android Auto. Los botones pasan a ser tres iconos:</p>
+<div class="row"><div class="k"><svg viewBox="0 0 24 24" style="width:30px;height:30px;margin:auto" fill="#ece5d6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z"/></svg></div><div>Cambia la luz.</div></div><div class="row"><div class="k"><svg viewBox="0 0 24 24" style="width:30px;height:30px;margin:auto" fill="#ece5d6" aria-hidden="true"><path d="M12 2L23 21H1zM11 9v6h2V9zM11 17v2h2v-2z" fill-rule="evenodd"/></svg></div><div>Cambia el aviso de velocidad.</div></div><div class="row"><div class="k"><svg viewBox="0 0 24 24" style="width:30px;height:30px;margin:auto" fill="#ece5d6" aria-hidden="true"><path d="M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></div><div>Pone el viaje a cero.</div></div>
+<h2>Antes de conducir</h2>
+<p>Déjalo puesto y ajustado antes de arrancar, con el móvil en un soporte. La velocidad del GPS llega con algo de retraso y falla en túneles, así que la que cuenta es la del cuadro del coche.</p>
+<p>Si se enciende «Sin señal», la aguja cae a cero aunque el coche se mueva. Comprueba que la ubicación está activada y abre el archivo con Chrome.</p>
+<button id="bX">Cerrar manual</button></div></dialog>
+<script>
+const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg';
+const el=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p&&p.append(e);return e};
+let ui,land;
+const AU=location.hash=='#auto';let AUS={};const A=v=>-120+Math.min(Math.max(v,0),180)/180*240,pt=(r,a)=>{a=(a-90)*Math.PI/180;return[r*Math.cos(a),r*Math.sin(a)]};
+const arc=(r,a,b)=>{const[x,y]=pt(r,a),[u,w]=pt(r,b);return`M${x} ${y}A${r} ${r} 0 ${b-a>180?1:0} 1 ${u} ${w}`};
+function dial(p,x,y,r){const g=el('g',{transform:`translate(${x} ${y})`},p);el('circle',{r:r+9,fill:'#0b0907'},g);el('circle',{r:r+4,fill:'none',stroke:'#8d8578','stroke-width':3},g);el('circle',{r,class:'face'},g);return g}
+const tick2=(g,a,r1,r2,w)=>{const[x,y]=pt(r1,a),[u,z]=pt(r2,a);return el('line',{x1:x,y1:y,x2:u,y2:z,class:'ln','stroke-width':w},g)};
+const rot=(n,a)=>n.style.transform=`rotate(${a}deg)`;
+function build(){{const q=$('#glass');land=q.clientWidth>q.clientHeight*1.15};const W=land?1000:600,H=land?470:AU?790:1045;$('#glass').replaceChildren();
+const s=el('svg',{viewBox:`0 ${land?-10:0} ${W} ${H+(land?22:0)}`},$('#glass'));ui={svg:s,pins:[]};const sh=AU?el('svg',{}):s;
+const X=land?320:210,Y=land?196:214,R=land?172:192,g=dial(s,X,Y,R),k=R/228;
+ui.arc=el('path',{fill:'none',stroke:'var(--hot)','stroke-width':9*k},g);ui.R=R;
+for(let v=0;v<=180;v+=5){const M=v%20==0;tick2(g,A(v),R-(M?34:v%10==0?27:20)*k,R-12*k,M?5:2);
+if(M){const[x,y]=pt(R-60*k,A(v));el('text',{x,y:y+11*k,'font-size':33*k,'text-anchor':'middle'},g,v)}}
+el('text',{y:-62*k,'font-size':25*k,'text-anchor':'middle'},g,'km/h');
+// rodillos
+const dw=36*k,dh=48*k,ox=-dw*2,oy=78*k;el('rect',{x:ox-5,y:oy-5,width:dw*4+10,height:dh+10,rx:3,fill:'#000',stroke:'#6b6254','stroke-width':2},g);
+const cp=el('clipPath',{id:'cp'},g);el('rect',{x:ox,y:oy,width:dw*4,height:dh},cp);const o=el('g',{'clip-path':'url(#cp)'},g);ui.dr=[];
+for(let i=0;i<4;i++){el('rect',{x:ox+i*dw+1,y:oy,width:dw-2,height:dh,fill:i==3?'#efe4cb':'#1d1a16'},o);const c=el('g',{},o);
+for(let d=0;d<=10;d++)el('text',{x:ox+(i+.5)*dw,y:oy+d*dh+dh*.77,'font-size':37*k,'text-anchor':'middle',style:`fill:${i==3?'#1a1612':'#f6ecd6'}`},c,d%10);ui.dr.push(c)}ui.dh=dh;
+el('text',{y:oy+dh+30*k,'font-size':23*k,'text-anchor':'middle'},g,'Viaje, km');
+ui.mx=el('g',{class:'mv'},g);el('line',{y1:-R*.55,y2:-R*.86,class:'ln','stroke-width':3},ui.mx);
+ui.nd=el('g',{class:'mv'},g);el('polygon',{points:`-6,${34*k} 6,${34*k} 2,${-R*.87} -2,${-R*.87}`,fill:'var(--needle)'},ui.nd);el('circle',{r:25*k,fill:'#0c0a08',stroke:'#3a342b','stroke-width':3},g);
+ui.pins.push([X-R*.36,Y-R*.28],[X,Y],[X+R*.47,Y+R*.46]);
+// cuentavueltas
+const rx=land?680:476,ry=land?196:394,rr=land?172:110,f=dial(sh,rx,ry,rr),T=v=>-120+Math.min(Math.max(v,0),7000)/7000*240,z=land?1:.72;
+el('path',{d:arc(rr-5,T(6000),120),fill:'none',stroke:'var(--hot)','stroke-width':8*z},f);
+for(let v=0;v<=7000;v+=250){const M=v%1000==0;if(!land&&v%500)continue;tick2(f,T(v),rr-(M?27:17)*z,rr-10*z,M?4:2);if(M){const[x,y]=pt(rr-(land?48:36),T(v));el('text',{x,y:y+9,'font-size':land?30:25,'text-anchor':'middle'},f,v/1000)}}
+ui.rl=el('text',{y:land?-52:62,'font-size':land?21:20,'text-anchor':'middle'},f,'');ui.rn=el('g',{class:'mv'},f);el('polygon',{points:`-5,${26*z} 5,${26*z} 2,${-rr*.86} -2,${-rr*.86}`,fill:'var(--needle)'},ui.rn);el('circle',{r:20*z,fill:'#0c0a08',stroke:'#3a342b','stroke-width':3},f);ui.T=T;
+ui.pins.push([rx-rr*.3,ry+rr*.38]);
+// ventanilla de datos
+const pw=land?150:178,pg=el('g',{transform:land?`translate(${rx-75} ${ry+44})`:'translate(178 432)'},sh);ui.tx={};if(!land)el('rect',{width:pw,height:108,rx:4,fill:'var(--face)',stroke:'#8d8578','stroke-width':2},pg);
+[['ext','Exterior'],['oil','Aceite'],['use','']].forEach(([id,t],i)=>{const y=land?22+i*26:31+i*31,a=land?8:10;if(t)el('text',{x:a,y,'font-size':21},pg,t);ui.tx[id]=el('text',{x:t?pw-a:pw/2,y,'font-size':22,'text-anchor':t?'end':'middle'},pg,'')});
+// relojes pequeños
+ui.g={};const gr=land?58:64;[['temp','Agua',40,130,'°',[110,130]],['fuel','Gasolina',0,100,' %',[0,12]],['bat','Batería',10,16,' V',[10,11.8]],['hv','Híbrido',0,100,' %']].forEach(([id,t,lo,hi,u,red],i)=>{
+const x=land?[76,76,924,924][i]:78+i*148,y=land?[226,AU?226:378,226,AU?226:378][i]:636,q=dial(AU&&!(i%2)?sh:s,AU&&!land?[0,508,0,380][i]:x,AU&&!land?[0,400,0,470][i]:y,gr),a=v=>-100+(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*200;
+if(red)el('path',{d:arc(gr-5,a(red[0]),a(red[1])),fill:'none',stroke:'var(--hot)','stroke-width':6},q);for(let j=0;j<=8;j++)tick2(q,-100+j*25,gr-(j%4?13:18),gr-6,j%4?2:4);
+const n=el('g',{class:'mv'},q);el('polygon',{points:`-4,8 4,8 1.5,${-gr*.8} -1.5,${-gr*.8}`,fill:'var(--needle)'},n);el('circle',{r:8,fill:'#0c0a08',stroke:'#3a342b','stroke-width':2},q);
+el('text',{y:30,'font-size':20,'text-anchor':'middle'},q,t);const x2=el('text',{y:52,'font-size':20,'text-anchor':'middle'},q,'');ui.g[id]={n,a,x2,u,lo,q};ui.gp=(ui.gp||[]).concat([[x+(land?(i<2?1:-1)*gr*.86:gr*.62),y-gr*.72]])});
+// reloj
+const cr=land?58:72,cx=land?76:AU?508:94,cy=land?74:AU?250:480,c=dial(s,cx,cy,cr);for(let i=0;i<12;i++)tick2(c,i*30,cr-(i%3?12:17),cr-6,i%3?2:4);
+[[12,0],[3,90],[6,180],[9,270]].forEach(([t,a])=>{const[x,y]=pt(cr-(land?29:33),a);el('text',{x,y:y+7,'font-size':20,'text-anchor':'middle'},c,t)});
+const hand=(w,l,f)=>{const h=el('g',{},c);el('rect',{x:-w/2,y:-l,width:w,height:l+9,fill:f},h);return h};
+ui.hh=hand(7,cr*.48,'var(--n)');ui.mm=hand(4,cr*.74,'var(--n)');ui.ss=hand(2,cr*.8,'var(--needle)');el('circle',{r:6,fill:'var(--needle)'},c);
+// brújula
+const bx=land?924:508,by=land?74:92,b=dial(s,bx,by,cr);ui.cd=el('g',{class:'mv'},b);for(let i=0;i<24;i++)tick2(ui.cd,i*15,cr-(i%6?16:22),cr-8,i%6?2:4);
+['N','E','S','O'].forEach((t,i)=>{const q=el('g',{transform:`rotate(${i*90})`},ui.cd);el('text',{y:-cr+(land?40:45),'font-size':27,'text-anchor':'middle',style:i?'':'fill:var(--needle)'},q,t)});
+el('polygon',{points:`-9,${-cr-3} 9,${-cr-3} 0,${-cr+15}`,fill:'var(--needle)'},b);
+ui.pins.push([cx+cr*.8,cy+cr*.6],[bx-cr*.8,by+cr*.6],land?[rx+78,ry+66]:[178,434],...ui.gp);
+if(!land||AU){// casete
+const ks=.94,kx=land?548:26,ky=land?14:AU?432:728,q=el('g',{transform:`translate(${kx} ${ky}) scale(${ks})`},s);ui.cas=q;
+el('rect',{width:284,height:166,rx:9,fill:'#211d19',stroke:'#0a0806','stroke-width':3},q);el('rect',{x:14,y:12,width:256,height:112,rx:5,fill:'#f1e5c9'},q);
+['#d8421f','#ef8a1d','#f4c338'].forEach((f,i)=>el('rect',{x:14,y:98+i*9,width:256,height:9,fill:f},q));
+const ct=(x,an)=>el('text',{x,y:36,'font-size':25,'text-anchor':an,style:'fill:#2a2019'},q,'');ui.ti=ct(24,'start');ui.me=ct(260,'end');
+el('rect',{x:58,y:46,width:168,height:46,rx:23,fill:'#211d19'},q);el('rect',{x:112,y:53,width:60,height:32,fill:'#6b4a32'},q);
+[83,201].forEach(x=>{const r=el('g',{transform:`translate(${x} 69)`},q),z=el('g',{class:'reel'},r);el('circle',{r:17,fill:'#f1e5c9'},z);for(let i=0;i<6;i++)el('rect',{x:-2.5,y:-16,width:5,height:8,fill:'#211d19',transform:`rotate(${i*60})`},z);el('circle',{r:7,fill:'#211d19'},z)});
+el('polygon',{points:'56,164 68,134 216,134 228,164',fill:'#332d27'},q);[96,188].forEach(x=>el('circle',{cx:x,cy:150,r:5,fill:'#0a0806'},q));
+ui.pins.push([kx+142*ks,ky+149*ks]);}else{ui.cas=null;ui.ti=el('text',{x:500,y:20,'font-size':22,'text-anchor':'middle'},s,'');ui.me=el('text',{x:500,y:46,'font-size':22,'text-anchor':'middle'},s,'');ui.pins.push([500,66])}
+// testigos
+ui.lp={};const LP=[['demo','Demo','#ffb02e'],['gps','GPS','#58e07a'],['obd','Coche','#58e07a'],['no','Sin señal','#ff4a2e'],['hot','Velocidad','#ff4a2e'],['mil','Motor','#ffb02e'],['ev','Eléctrico','#6fc3ff'],['low','Reserva','#ffb02e']];
+LP.forEach(([id,t,fl],i)=>{const w=land?118:132,h=land?30:33,z=AU?['gps','obd','no','hot'].indexOf(id):i,x=AU&&land?256+z*124:land?(i<4?158:598)+(i%2)*124:308+(z%2)*138,y=AU?(land?408:558+(z>>1)*40):land?394+(i%4>>1)*36:730+(i>>1)*40;
+const l=el('g',{class:'lamp',style:`--l:${fl}`},z<0?sh:s);el('rect',{x,y,width:w,height:h,rx:4},l);el('text',{x:x+w/2,y:y+h*.73,'font-size':22,'text-anchor':'middle'},l,t);ui.lp[id]=l});
+ui.pins.push(land?[158,394]:[310,732]);
+// robots de la energía
+const sw=land?290:548,e=el('g',{transform:land?(AU?'translate(510 200) scale(1.2)':'translate(405 366) scale(.65)'):`translate(26 ${AU?646:900})`},s);if(!land)el('rect',{width:sw,height:132,rx:6,fill:'var(--face)',stroke:'#8d8578','stroke-width':2},e);
+const bot=(x,y,k,c,c2)=>{const g=el('g',{transform:`translate(${x} ${y}) scale(${k})`},e),q=(x,y,w,h,f,rx=3)=>el('rect',{x,y,width:w,height:h,rx,fill:f},g);
+q(-17,-14,11,14,'#9a958a');q(6,-14,11,14,'#9a958a');q(-21,-4,17,6,c2);q(4,-4,17,6,c2);q(-22,-54,44,42,c,5);el('circle',{cy:-34,r:11,fill:'#f4e7c6'},g);el('path',{d:'M0 -34L6 -41',stroke:'#26221d','stroke-width':3},g);q(-5,-62,10,9,'#9a958a');
+q(-19,-88,38,27,c2,6);el('circle',{cx:-8,cy:-76,r:5,fill:'#fff3c4'},g);el('circle',{cx:8,cy:-76,r:5,fill:'#fff3c4'},g);q(-9,-68,18,3,'#26221d',1);el('path',{d:'M0 -88V-98',stroke:'#9a958a','stroke-width':3},g);const an=el('circle',{cy:-101,r:4,fill:'#6b6254'},g);
+const arm=sx=>{const a=el('g',{transform:`translate(${sx*24} -48)`},g),b=el('g',{style:'transition:transform .2s'},a);el('rect',{x:-4,y:0,width:8,height:28,rx:4,fill:'#9a958a'},b);el('circle',{cy:31,r:6,fill:c2},b);return b};return{a:[arm(-1),arm(1)],an,top:y-62*k,x}};
+ui.bm=bot(land?42:70,118,1,'#d8502a','#8f2f1a');ui.bb=bot(sw-(land?40:70),118,.74,'#2f9c93','#1d625d');
+const cx2=sw/2,cw=land?.72:1;el('path',{transform:`translate(${cx2} 117) scale(${cw})`,d:'M-56 -6C-58 -20 -50 -25 -34 -27C-22 -40 -8 -44 10 -43C28 -42 42 -30 54 -25C60 -20 59 -10 57 -6Z',fill:'var(--n)'},e);
+el('path',{transform:`translate(${cx2} 117) scale(${cw})`,d:'M-28 -27C-18 -36 -8 -38 2 -38V-27ZM8 -38C22 -37 32 -31 38 -27H8Z',fill:'var(--face)'},e);[-34,34].forEach(x=>{el('circle',{cx:cx2+x*cw,cy:117-5*cw,r:11*cw,fill:'#0b0907',stroke:'var(--n)','stroke-width':3},e)});
+ui.ec={x:cx2,y:117-46*cw};ui.balls=[0,1].map(()=>{const b=el('g',{visibility:'hidden'},e);el('circle',{r:13,fill:'#ffe98a',opacity:.28},b);el('circle',{r:8,fill:'#ffd23e'},b);el('circle',{r:4,fill:'#fff'},b);return b});
+if(!land){el('text',{x:cx2,y:24,'font-size':21,'text-anchor':'middle'},e,'');ui.et=e.lastChild;[['Motor',112,'start'],['Batería',sw-104,'end']].forEach(([t,x,an])=>el('text',{x,y:122,'font-size':18,'text-anchor':an},e,t))}
+ui.pins.push(land?[500,368]:[42,902]);draw()}
+const C=['dia','verde','ambar'],CN=['día','verde','ámbar'],L=[0,30,50,90,120];
+let st={c:0,l:120};try{Object.assign(st,JSON.parse(localStorage.m80b||'{}'))}catch(e){}
+const save=()=>{try{localStorage.m80b=JSON.stringify(st)}catch(e){}};
+let mode='demo',v=0,hd=null,km=0,sec=0,mx=0,last=performance.now(),fix=0,prev=null,wid=null,dt0=0,test=false;
+const p2=n=>String(n).padStart(2,'0');
+let cr0=0,D={},acc=0,pv=null,pt0=0,hv0=null,hvT=0,hvUp=false,FL=[];
+function flow(){const now=performance.now();if(now-pt0>=500){if(v!=null&&pv!=null)acc=acc*.5+(v-pv)/((now-pt0)/1000)*.5;else acc=0;pv=v;pt0=now}
+if(D.hv==null){hv0=null;hvUp=false}else if(hv0==null){hv0=D.hv;hvT=now}else if(now-hvT>8000){hvUp=D.hv-hv0>.3;hv0=D.hv;hvT=now}
+let t='En reposo';FL=[];if(v!=null&&v>2){if(acc<-1.5){FL=['cb'];t='Frenada: carga la batería'}else if(D.rpm==null){if(acc>.8){FL=['mc','bc'];t='Energía hacia el coche'}else t='Velocidad constante'}
+else if(D.rpm===0){FL=['bc'];t='Tira la batería'}else if(hvUp){FL=['mc','mb'];t='El motor mueve y carga'}else{FL=['mc'];t='Tira el motor'}}
+if(ui.et)ui.et.textContent=t;const on=c=>FL.some(f=>f.includes(c));[[ui.bm,'m'],[ui.bb,'b']].forEach(([o,c])=>{const up=on(c);o.an.setAttribute('fill',up?'#ffd23e':'#6b6254');rot(o.a[0],c=='b'&&up?125:12);rot(o.a[1],c=='m'&&up?-125:-12)})}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fly(){requestAnimationFrame(fly);if(!ui||!ui.balls)return;const P={m:{x:ui.bm.x+46,y:ui.bm.top-10},b:{x:ui.bb.x-34,y:ui.bb.top-6},c:ui.ec},u=calm?.5:performance.now()%1300/1300;
+ui.balls.forEach((b,i)=>{const f=FL[i];b.setAttribute('visibility',f?'visible':'hidden');if(!f)return;const A=P[f[0]],B=P[f[1]];b.setAttribute('transform',`translate(${A.x+(B.x-A.x)*u} ${A.y+(B.y-A.y)*u-(f=='mb'?26:20)*4*u*(1-u)})`)})}
+const n0=(x,u,d=0)=>x==null?'--':x.toFixed(d).replace('.',',')+u;
+function draw(){if(!ui)return;const d=new Date,no=v==null,k=no?0:v,hot=!test&&!no&&st.l&&Math.round(k)>st.l;
+flow();rot(ui.nd,A(test===1?180:test?0:k));rot(ui.mx,A(mx));ui.arc.setAttribute('d',st.l?arc(ui.R-6,A(st.l),120):'');
+const m=(km*10)%10000;for(let i=3,f=m%10,n=Math.floor(m/10);i>=0;i--){ui.dr[i].style.transform=`translateY(${-f*ui.dh}px)`;const c=f>9?f-9:0;f=n%10+c;n=Math.floor(n/10)}
+const S=d.getSeconds(),M=d.getMinutes()+S/60;rot(ui.ss,S*6);rot(ui.mm,M*6);rot(ui.hh,(d.getHours()%12+M/60)*30);
+if(hd!=null)cr0+=((-hd-cr0)%360+540)%360-180;rot(ui.cd,cr0);
+ui.rl.textContent=D.rpm==null&&!test?'Sin dato':'rpm x 1000';rot(ui.rn,ui.T(test===1?7000:test?0:D.rpm||0));for(const q in ui.g){const o=ui.g[q],x=D[q];if(AU)o.q.style.display=x==null?'none':'';rot(o.n,o.a(test===1?999:test||x==null?o.lo:x));o.x2.textContent=n0(x,o.u,q=='bat'?1:0)}
+ui.tx.ext.textContent=n0(D.ext,'°');ui.tx.oil.textContent=n0(D.oil,'°');ui.tx.use.textContent=D.lph==null?'-- l/100 km':k>5?n0(Math.min(D.lph/k*100,99),' l/100 km',1):n0(D.lph,' l/h',1);
+const t=Math.floor(sec/60);ui.ti.textContent=Math.floor(t/60)+':'+p2(t%60)+' h';ui.me.textContent='Media '+(sec>5?Math.round(km/sec*3600):0);
+if(ui.cas)ui.cas.setAttribute('class',!no&&k>0?'go':'');const L2={demo:mode=='demo',gps:mode=='auto'?!!AUS.gps:performance.now()-fix<6000&&fix>0,obd:mode=='auto'?!!AUS.car:mode=='obd'&&!no,no:mode!='demo'&&no,hot,mil:!!D.mil,ev:D.rpm===0&&k>2,low:D.fuel!=null&&D.fuel<12};for(const q in L2)ui.lp[q].setAttribute('class','lamp'+(test||L2[q]?' on':''))}
+const keys=()=>{document.documentElement.dataset.c=C[st.c];$('#bM small').textContent={demo:'demo',gps:'GPS',obd:'coche'}[mode];$('#bO small').textContent=mode=='obd'?'desconectar':'conectar';$('#bC small').textContent=CN[st.c];$('#bL small').textContent=st.l||'apagado'};
+const zero=()=>{km=sec=mx=0;draw()};
+const P=[[0,0],[3,0],[10,48],[16,50],[24,90],[32,92],[42,120],[50,126],[56,118],[66,60],[72,30],[78,0],[82,0]];
+function tick(){const now=performance.now(),dt=Math.min((now-last)/1000,5);last=now;if(test)return;
+if(mode=='demo'){dt0=(dt0+dt)%82;let i=P.findIndex(p=>p[0]>dt0);const[a,b]=P[i-1],[c,e]=P[i],f=(dt0-a)/(c-a);v=b+(e-b)*(f*f*(3-2*f));hd=(dt0*3+20)%360;const ac=(e-b)/(c-a),rp=v<38&&ac<4?0:1000+v*19+Math.max(ac,0)*130;D={rpm:rp,temp:88+Math.sin(dt0/9)*3,fuel:62,bat:14.1+Math.sin(dt0/5)*.2,hv:54+Math.sin(dt0/8)*9,ext:17,oil:91,lph:rp?rp/1000*(1+Math.max(ac,0)*.35):0}}
+else if(mode=='gps'){if(now-fix>6000){v=null;hd=null}}else if(now-seen>4000){v=null;D={}}
+if(mode!='auto'&&(mode=='demo'||(mode=='gps'?fix:seen))){sec+=dt;if(v!=null){km+=v*dt/3600;mx=Math.max(mx,v)}}draw()}
+function pos(p){const c=p.coords;if(c.accuracy>60)return;let s=c.speed;
+if(s==null&&prev){const r=Math.PI/180,x=(c.longitude-prev.o)*r*Math.cos(c.latitude*r),y=(c.latitude-prev.a)*r,t=(p.timestamp-prev.t)/1000;s=t>0?Math.hypot(x,y)*6371000/t:0}
+prev={a:c.latitude,o:c.longitude,t:p.timestamp};const gv=Math.max(0,(s||0)*3.6);if(mode=='gps')v=gv<2?0:gv;if(c.heading!=null&&!isNaN(c.heading)&&gv>5)hd=c.heading;fix=performance.now();if(mode=='gps')$('#msg').textContent=''}
+let lock;async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+let seen=0,dev=null;
+const say=t=>$('#msg').textContent=t;
+function watch(){navigator.geolocation.clearWatch(wid);wid=navigator.geolocation.watchPosition(pos,e=>{if(mode=='gps')say(e.code==1?'Ubicación bloqueada. Dale permiso a Chrome y vuelve a pulsar Modo.':'Sin señal GPS. Prueba a cielo abierto.')},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+function go(m){if(dev&&m!='obd'){const d=dev;dev=null;try{d.gatt.disconnect()}catch(e){}}if(m=='demo'&&wid!=null){navigator.geolocation.clearWatch(wid);wid=null}
+mode=m;D={};v=m=='demo'?0:null;hd=null;fix=seen=dt0=0;prev=null;zero();say('');keys();awake()}
+$('#bM').onclick=()=>{if(mode!='demo')return go('demo');if(!navigator.geolocation)return say('Este navegador no da acceso al GPS. Abre el archivo con Chrome.');go('gps');say('Buscando señal GPS');watch()};
+// lector OBD: solo consultas de lectura (servicio 01)
+const U=x=>`0000${x}-0000-1000-8000-00805f9b34fb`,SV=[U('fff0'),U('ffe0'),U('18f0'),'e7810a71-73ae-499d-8c15-faa9aef0c3f3'];
+const PID={'0D':b=>{v=b[0]},'0C':b=>{D.rpm=(b[0]*256+b[1])/4},'05':b=>{D.temp=b[0]-40},'2F':b=>{D.fuel=b[0]/2.55},'42':b=>{D.bat=(b[0]*256+b[1])/1000},'5B':b=>{D.hv=b[0]/2.55},'46':b=>{D.ext=b[0]-40},'5C':b=>{D.oil=b[0]-40},'5E':b=>{D.lph=(b[0]*256+b[1])/20},'01':b=>{D.mil=b[0]>127}};
+const LEN={'0C':2,'42':2,'5E':2,'01':4};
+function bytes(t,p,n){const o=[];for(const l of t.split(/[\r\n]+/)){const m=l.replace(/\s/g,'').match(new RegExp('^41'+p+'([0-9A-F]{'+2*n+'})'));if(m)o.push(m[1].match(/../g).map(h=>parseInt(h,16)))}return o}
+async function link(d){const sv=await(await d.gatt.connect()).getPrimaryServices();let tx,rx;for(const q of sv){tx=rx=null;for(const c of await q.getCharacteristics()){if(!rx&&(c.properties.notify||c.properties.indicate))rx=c;if(!tx&&(c.properties.write||c.properties.writeWithoutResponse))tx=c}if(tx&&rx)break}
+if(!tx||!rx)throw Error('tipo');let buf='',ok=null;await rx.startNotifications();rx.addEventListener('characteristicvaluechanged',e=>{buf+=new TextDecoder().decode(e.target.value);if(buf.includes('>')&&ok){const f=ok;ok=null;f(buf.replace(/>/g,''))}});
+return async(c,ms=2500)=>{buf='';const p=new Promise((y,n)=>{const t=setTimeout(()=>{ok=null;n(Error('espera'))},ms);ok=q=>{clearTimeout(t);y(q.toUpperCase())}});p.catch(()=>{});const a=new TextEncoder().encode(c+'\r');await(tx.properties.write?tx.writeValueWithResponse(a):tx.writeValueWithoutResponse(a));return p}}
+$('#bO').onclick=async()=>{if(mode=='obd')return go('demo');if(!navigator.bluetooth)return say('Aquí no se puede usar el Bluetooth. Abre el archivo con Chrome en Android.');
+let d;try{d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV})}catch(e){return say(e.name=='NotFoundError'?'No has elegido ningún lector.':'El navegador ha bloqueado el Bluetooth. Revisa los permisos de Chrome.')}
+go('obd');dev=d;say('Conectando con el lector');if(navigator.geolocation)watch();
+try{const q=await link(d);for(const c of['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP0'])await q(c,5000);
+say('Buscando los datos del coche');const have=new Set;for(const b of['00','20','40']){for(const m of bytes(await q('01'+b,12000),b,4))m.forEach((x,i)=>{for(let k=0;k<8;k++)if(x>>(7-k)&1)have.add((parseInt(b,16)+i*8+k+1).toString(16).toUpperCase().padStart(2,'0'))});if(!have.size)throw Error('coche')}
+const slow=Object.keys(PID).filter(p=>p!='0D'&&p!='0C'&&have.has(p));if(!have.has('42'))slow.push('RV');let i=0,bad=0;say('');
+const ask=async p=>{if(p=='RV'){const m=(await q('ATRV')).match(/\d+\.\d+/);if(m)D.bat=+m[0];return}const b=bytes(await q('01'+p),p,LEN[p]||1);if(b.length){PID[p](b[0]);if(p=='0D')seen=performance.now()}};
+while(dev==d){for(const p of['0D','0C',slow[i++%slow.length]]){if(dev!=d)return;if(!p||(p=='0C'&&!have.has(p)))continue;try{await ask(p);bad=0}catch(e){if(++bad>5||!d.gatt.connected)throw e}}await new Promise(y=>setTimeout(y,30))}
+}catch(e){if(dev!=d)return;const t=e.message=='coche'?'El lector va, pero el coche no contesta. Pon el contacto y vuelve a pulsar Coche.':e.message=='tipo'?'Ese aparato no es un lector compatible. Hace falta uno BLE con ELM327.':'Se ha perdido la conexión con el lector. Pulsa Coche para volver a conectar.';go('demo');say(t)}};
+$('#bC').onclick=()=>{st.c=(st.c+1)%3;save();keys()};
+$('#bL').onclick=()=>{st.l=L[(L.indexOf(st.l)+1)%L.length];save();keys();draw()};
+$('#bR').onclick=zero;
+$('#bH').onclick=()=>{const[ax,ay]=pt(ui.R*.46,A(mx)+5);ui.pins[1]=[ui.pins[0][0]+ui.R*.36+ax,ui.pins[0][1]+ui.R*.28+ay];const s=ui.svg.cloneNode(true);ui.pins.forEach(([x,y],i)=>{el('circle',{cx:x,cy:y,r:15,style:'fill:#ece5d6'},s);el('text',{x,y:y+7,'font-size':20,'text-anchor':'middle',style:'fill:#26231e'},s,i+1)});$('#shot').replaceChildren(s);$('#dlg').showModal();$('#dlg').scrollTop=0};
+$('#bX').onclick=()=>$('#dlg').close();
+addEventListener('resize',build);keys();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){test=2;setTimeout(()=>{test=1;draw()},150);setTimeout(()=>{test=2;draw()},800);setTimeout(()=>{test=false;draw()},1300)}
+build();setInterval(tick,200);fly();
+// pantalla del coche: la app envía los datos
+if(AU){document.body.classList.add('auto');mode='auto';v=null}else awake();
+window.marca=o=>{seen=performance.now();v=o.v;hd=o.hd;km=o.km;sec=o.sec;mx=o.mx;D={};if(o.fuel!=null)D.fuel=o.fuel;if(o.hv!=null)D.hv=o.hv;AUS=o};
+window.margen=(l,t,r,b)=>{document.body.style.padding=[t*innerHeight+6,r*innerWidth+6,b*innerHeight+6,l*innerWidth+6].map(x=>x+'px').join(' ');build()};
+window.boton=b=>{if(b=='luz')$('#bC').click();if(b=='aviso')$('#bL').click()};
+</script></body></html>

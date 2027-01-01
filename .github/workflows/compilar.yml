@@ -30,6 +30,7 @@ jobs:
         run: |
           cp app/build/outputs/apk/release/app-release.apk Zona6Auto.apk
           cp juegos/build/outputs/apk/release/juegos-release.apk MisJuegos.apk
+          cp marcador/build/outputs/apk/release/marcador-release.apk MarcadorRetro.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -37,13 +38,14 @@ jobs:
           path: |
             Zona6Auto.apk
             MisJuegos.apk
+            MarcadorRetro.apk
 
       - name: Publicar en Releases (enlace fijo de descarga)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete ultima --yes --cleanup-tag || true
-          gh release create ultima Zona6Auto.apk MisJuegos.apk \
+          gh release create ultima Zona6Auto.apk MisJuegos.apk MarcadorRetro.apk \
             --target "$GITHUB_SHA" \
-            --title "Última versión (Zona 6 Auto + Mis Juegos)" \
-            --notes "Zona6Auto.apk: panel de centros. MisJuegos.apk: tus juegos HTML en la pantalla del coche (con el coche parado)."
+            --title "Última versión (Zona 6 Auto + Mis Juegos + Marcador Retro)" \
+            --notes "Zona6Auto.apk: panel de centros. MisJuegos.apk: tus juegos HTML en la pantalla del coche (con el coche parado). MarcadorRetro.apk: marcador ochentero en la pantalla del coche."

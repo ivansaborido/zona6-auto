@@ -28,3 +28,12 @@ Málaga;Calle Ejemplo 1, Málaga;Nombre;600000000;rojo;Saturación 92%
 ```
 
 `estado`: verde, ambar o rojo.
+
+## Marcador Retro
+
+`MarcadorRetro.apk` muestra un cuadro de relojes ochentero en la pantalla del coche. La velocidad sale del coche si la comparte con Android Auto y, si no, del GPS del móvil. La gasolina y la batería híbrida solo aparecen si el coche las comparte.
+
+1. Instala el APK, ábrelo una vez en el móvil y acepta los permisos.
+2. Conecta el móvil al coche y abre "Marcador Retro" en la lista de apps.
+
+El diseño está en `marcador/src/main/assets/marcador.html`. Es una app de uso propio: usa la categoría de navegación de Android Auto para poder dibujar en la pantalla y no está pensada para Google Play.
